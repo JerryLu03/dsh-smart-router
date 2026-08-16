@@ -10,9 +10,9 @@
 # 范围：仅注入规则与注册工具，不改动任何 dsh 内置包。
 - insert:
     - id: smart-router
-      # bundle patch 的 baseUrl 是 profile 目录（profiles/web），不是本包目录；
-      # 因此用相对 profile 的相对路径最稳定（与 dsh-image-bridge 一致）。
-      name: './node_modules/dsh-smart-router/lib/index.js'
+      # name 用裸包名（dshmarket 按 entry.options.name 匹配包名判定
+      # "已生效"，相对路径写法会被误标为"需重启"）。
+      name: dsh-smart-router
       config:
         enabled: true
         # 是否注入路由规则段（图片路由 + 模型分工路由）
