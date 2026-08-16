@@ -1,0 +1,31 @@
+# dsh-smart-router bundle patch
+#
+# 作用：把 dsh-smart-router 插件注册为 web profile 的一个 bundle 层。
+# 插件在启动时：
+#   1. 探测环境能力（本地 Tesseract OCR、视觉模型配置），输出能力状态；
+#   2. 向系统提示注入两条路由规则段（图片路由 + 模型分工路由）；
+#   3. 注册 router_ocr / router_capabilities 两个工具。
+#
+# 关闭：config.enabled 设为 false 并重启 DSH 即完全关闭（恢复原生行为）。
+# 范围：仅注入规则与注册工具，不改动任何 dsh 内置包。
+- insert:
+    - id: smart-router
+      # bundle patch 的 baseUrl 是 profile 目录（profiles/web），不是本包目录；
+      # 因此用相对 profile 的相对路径最稳定（与 dsh-image-bridge 一致）。
+      name: './node_modules/dsh-smart-router/lib/index.js'
+      config:
+        enabled: true
+        # 是否注入路由规则段（图片路由 + 模型分工路由）
+        injectRules: true
+        # 是否注册 router_ocr / router_capabilities 工具
+        registerTools: true
+        # OCR 默认语言（多个语言用 + 连接）
+        ocrLangs: chi_sim+eng
+        # 以下留空则自动探测：
+        # tesseract 可执行文件路径（自动探测：常见安装路径 + PATH）
+        # ocrPath: ''
+        # tessdata 语言包目录（自动探测：tesseract 同级 tessdata / TESSDATA_PREFIX）
+        # tessdataPrefix: ''
+        # 视觉模型配置（仅用于能力状态提示与规则文本，不强制）
+        # visionProvider: ''
+        # visionModel: ''

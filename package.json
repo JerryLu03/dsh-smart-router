@@ -1,0 +1,40 @@
+{
+  "name": "dsh-smart-router",
+  "version": "0.1.0",
+  "description": "DSH 智能双路路由插件：图片路由（本地 OCR / vision 子代理降级链）+ 模型分工路由（简单任务自干 / 复杂任务委派 Pro），启动时自动探测环境能力并自适应降级。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "router",
+    "ocr",
+    "vision",
+    "routing"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
